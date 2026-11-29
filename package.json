@@ -1,0 +1,62 @@
+{
+  "name": "face-to-face",
+  "version": "1.0.0",
+  "description": "Видеозвонок один на один на WebRTC",
+  "main": "electron/main.cjs",
+  "author": {
+    "name": "Aiperi_42",
+    "email": "ajperiabakirova424@gmail.com"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/Anky42Dev/VideoCall#readme",
+  "scripts": {
+    "start": "electron .",
+    "pack:win": "electron-builder --win --x64 --dir",
+    "dist:win": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "com.anky42dev.face-to-face",
+    "productName": "Face to Face",
+    "copyright": "Copyright © 2026 Aiperi_42",
+    "artifactName": "Face-to-Face-Setup-${version}.${ext}",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "index.html",
+      "styles.css",
+      "app.js",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "publisherName": "Aiperi_42"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Face to Face",
+      "installerLanguages": [
+        "ru_RU",
+        "en_US"
+      ],
+      "language": "1049"
+    }
+  }
+}

@@ -1,4 +1,5 @@
 const SIGNALING_URL = 'wss://inai-col3.fishrungames.com/signaling/';
+const PUBLIC_CALL_URL = 'https://anky42dev.github.io/VideoCall/';
 const RTC_CONFIG = {
   iceServers: [
     { urls: 'stun:stun.l.google.com:19302' },
@@ -245,7 +246,8 @@ elements.cameraButton.addEventListener('click', () => toggleTrack('video', eleme
 elements.hangupButton.addEventListener('click', hangUp);
 elements.copyLinkButton.addEventListener('click', async () => {
   try {
-    await navigator.clipboard.writeText(window.location.href);
+    const shareUrl = window.location.protocol === 'file:' ? PUBLIC_CALL_URL : window.location.href;
+    await navigator.clipboard.writeText(shareUrl);
     showToast('Ссылка скопирована');
   } catch {
     showToast('Не удалось скопировать ссылку');
